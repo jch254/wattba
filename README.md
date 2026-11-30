@@ -38,8 +38,8 @@ navigation. Existing section anchors remain stable.
 
 ## Development
 
-Use a current Node.js LTS release (22.13+ or 24+) and pnpm 10.32.0. From the
-repository root:
+Use a current Node.js LTS release (22.23.4+, 24 or 26; CI uses 26) and pnpm
+12.25.1. From the repository root:
 
 ```sh
 cd guide
@@ -47,7 +47,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-If pnpm 10.32.0 is not installed, use `npx --yes pnpm@10.32.0` in place of `pnpm`.
+If pnpm 12.25.1 is not installed, use `npx --yes pnpm@12.25.1` in place of `pnpm`.
 
 ## Build and preview
 
@@ -74,6 +74,20 @@ pnpm format:check
 
 Use `pnpm format` to apply formatting. The project uses Astro's strict TypeScript
 settings, ESLint and Prettier.
+
+Some versions are deliberately held back:
+
+- TypeScript stays on 6.0.x until `@astrojs/check` and `typescript-eslint`
+  support TypeScript 7.
+- `prettier-plugin-astro` stays on 0.14.x. Version 1.x pads link text with
+  spaces, which shows up as underlined gaps in the rendered guide.
+- `@emnapi/runtime` is overridden to 1.x in `guide/pnpm-workspace.yaml`;
+  otherwise a 2.0 beta is resolved and `astro check` crashes.
+- `compressHTML: true` in `astro.config.mjs` keeps Astro 5's lossless
+  whitespace handling. Astro 7's default JSX rules drop the space at a line
+  break before inline links.
+- The AWS provider stays on 5.x because the shared `terraform-modules` pin
+  `~> 5.0`.
 
 ## Deployment
 
@@ -103,7 +117,8 @@ traffic can incur charges.
 A push to `main` triggers the `wattba-site` CodeBuild project, which runs
 [`buildspec.yml`](buildspec.yml):
 
-1. Installs pnpm 10.32.0 and a checksum-verified Terraform release.
+1. Installs pnpm 12.25.1 and a checksum-verified Terraform release on Node.js 26
+   (CodeBuild `standard:8.0` image).
 2. Runs `guide/infrastructure/ci-deploy.bash`, which checks the AWS account,
    plans and applies the Terraform stack, then runs `publish.bash --publish`.
 
@@ -150,7 +165,7 @@ with a local apply before merges can deploy.
 
 ### Provision or update infrastructure locally
 
-Install Terraform 1.10+, AWS CLI v2 and pnpm 10.32.0. CI pins Terraform 1.15.6
+Install Terraform 1.10+, AWS CLI v2 and pnpm 12.25.1. CI pins Terraform 1.17.2
 in `guide/infrastructure/install-terraform.bash`; keep local and CI versions in
 step. No AWS profile is hardcoded, so that CodeBuild can use its service role.
 Export `AWS_PROFILE=jch254` locally; the providers reject any other account.

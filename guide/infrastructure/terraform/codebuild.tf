@@ -9,7 +9,7 @@ locals {
 # CodeBuild is a deployment administrator for this stack: it can change its own
 # role and project. Only reviewed commits on the deployment branch may run it.
 module "codebuild_role" {
-  source = "github.com/jch254/terraform-modules//codebuild-terraform-role?ref=1.19.1"
+  source = "github.com/jch254/terraform-modules//codebuild-terraform-role?ref=1.20.0"
 
   name           = local.project_name
   s3_bucket_arns = ["arn:aws:s3:::jch254-terraform-remote-state"]
@@ -110,14 +110,14 @@ resource "aws_iam_role_policy" "cloudflare_token_read" {
 }
 
 module "codebuild" {
-  source = "github.com/jch254/terraform-modules//codebuild-project?ref=1.19.1"
+  source = "github.com/jch254/terraform-modules//codebuild-project?ref=1.20.0"
 
   name                        = local.project_name
   description                 = "Applies the wattba.site Terraform stack and publishes the guide"
   codebuild_role_arn          = module.codebuild_role.role_arn
   build_compute_type          = "BUILD_GENERAL1_SMALL"
   build_docker_image          = "aws/codebuild/standard"
-  build_docker_tag            = "7.0"
+  build_docker_tag            = "8.0"
   image_pull_credentials_type = "CODEBUILD"
   source_type                 = "GITHUB"
   source_location             = "https://github.com/jch254/wattba.git"

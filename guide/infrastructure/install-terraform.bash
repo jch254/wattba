@@ -5,9 +5,9 @@ set -euo pipefail
 : "${CODEBUILD_BUILD_ID:?Run this script only in CodeBuild}"
 
 # Matches the version that wrote the shared state locally.
-version=1.15.6
+version=1.17.2
 archive="terraform_${version}_linux_amd64.zip"
-# CodeBuild standard:7.0 is x86_64.
+# CodeBuild standard:8.0 is x86_64.
 test "$(uname -m)" = x86_64
 
 work_dir="$(mktemp -d)"

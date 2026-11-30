@@ -5,7 +5,7 @@ locals {
 }
 
 module "certificate" {
-  source = "github.com/jch254/terraform-modules//acm-dns-validated-certificate?ref=1.19.1"
+  source = "github.com/jch254/terraform-modules//acm-dns-validated-certificate?ref=1.20.0"
 
   providers = {
     aws = aws.us_east_1
@@ -16,7 +16,7 @@ module "certificate" {
 
 # The domain, rather than ACM's computed validation record name, is the stable key.
 module "certificate_validation_records" {
-  source = "github.com/jch254/terraform-modules//cloudflare-dns-records?ref=1.19.1"
+  source = "github.com/jch254/terraform-modules//cloudflare-dns-records?ref=1.20.0"
 
   zone_id = var.cloudflare_zone_id
   records = {
@@ -47,7 +47,7 @@ resource "aws_acm_certificate_validation" "site" {
 }
 
 module "site" {
-  source = "github.com/jch254/terraform-modules//web-app?ref=1.19.1"
+  source = "github.com/jch254/terraform-modules//web-app?ref=1.20.0"
 
   bucket_name       = local.bucket_name
   dns_names         = [var.site_domain]
@@ -57,7 +57,7 @@ module "site" {
 }
 
 module "site_dns" {
-  source = "github.com/jch254/terraform-modules//cloudflare-dns-records?ref=1.19.1"
+  source = "github.com/jch254/terraform-modules//cloudflare-dns-records?ref=1.20.0"
 
   zone_id = var.cloudflare_zone_id
   records = {
