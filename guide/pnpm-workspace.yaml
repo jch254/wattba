@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# Optional peer ranges such as "^1.7.1 || 2.0.0-beta.2" otherwise resolve to the
+# 2.0 beta runtime, which is incompatible with @emnapi/core 1.x and crashes
+# `astro check`. Remove once the 2.0 runtime is stable and paired with core.
+overrides:
+  '@emnapi/runtime': ^1.11.3
